@@ -1,0 +1,78 @@
+server:
+  port: 8081
+  servlet:
+    context-path: /api/v1
+
+spring:
+  application:
+    name: trading-bot-microservice
+  
+  datasource:
+    url: jdbc:h2:mem:tradingdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: password
+  
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        format_sql: true
+  
+  security:
+    user:
+      name: admin
+      password: admin123
+
+# Trading Bot Configuration
+trading:
+  bot:
+    enabled: true
+    name: "TradingBot-v1.0"
+    strategy: "MEAN_REVERSION"
+    risk-management:
+      max-position-size: 1000.0
+      stop-loss-percentage: 2.0
+      take-profit-percentage: 5.0
+    trading-pairs:
+      - "BTC/USD"
+      - "ETH/USD"
+      - "ADA/USD"
+    update-interval: 30000 # 30 seconds
+
+# Zerodha API Configuration
+zerodha:
+  api:
+    key: "${ZERODHA_API_KEY:}"
+    secret: "${ZERODHA_API_SECRET:}"
+  user:
+    id: "${ZERODHA_USER_ID:}"
+    password: "${ZERODHA_USER_PASSWORD:}"
+  pin: "${ZERODHA_PIN:}"
+  enabled: true
+
+# Actuator Configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+
+# Logging Configuration
+logging:
+  level:
+    com.tradingbot: DEBUG
+    org.springframework.security: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n" 
